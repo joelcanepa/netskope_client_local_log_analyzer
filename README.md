@@ -6,12 +6,12 @@ A zero-dependency, single-file HTML diagnostic tool for analyzing Netskope Clien
 
 ## Quick Start
 
-1. Download `netskope_log_analyzer_v1.23.2.html` (stable) or `index.html` (latest beta) from this repo.
-2. Open the file in any modern browser (Chrome, Edge, Firefox, Safari).
+1. Download **`index.html`** from this repo (or the versioned file for the latest release from [`releases/`](releases/)).
+2. Open it in any modern browser (Chrome, Edge, Firefox, Safari).
 3. Drop a Netskope Client log ZIP onto the drop zone.
-4. Review findings, explore logs, and export a diagnostic report.
+4. Start on the **Findings & Recommendations** tab.
 
-No account, no login, no internet connection required after download.
+`index.html` is always the current version. Prior releases are archived in the [`releases/`](releases/) folder.
 
 ---
 
@@ -42,7 +42,7 @@ A pinned header that persists across all tabs, showing the most important contex
 | 🌐 **GSLB** | Gateway selection history and PoP switching analysis |
 | 🔒 **NPA** | Private Access tunnel events and connectivity status |
 | 🛡️ **EPDLP** | Endpoint DLP events extracted from client logs |
-| 🤖 **AI Discovery** | AI app usage detected in steering logs |
+| 🤖 **AI Discovery** | Detected AI agents, browser and editor extensions, local LLM servers, and (R143+) per-agent network telemetry |
 | ⚡ **Flow Path** | Step-by-step connection flow visualization |
 | 📈 **Timeline** | Event timeline and lifecycle strip |
 | 🔬 **PCAP** | Packet capture summary (when included in log bundle) |
@@ -57,18 +57,18 @@ A pinned header that persists across all tabs, showing the most important contex
 - Evidence is collapsed by default to keep the view clean
 
 ### Export
-Generate a self-contained HTML diagnostic report from any loaded log bundle — includes Case Summary, all findings with severity, device info, enrollment state, network interfaces, EPDLP/SD-WAN/DEM sections, and the log file inventory. No external dependencies; the report opens in any browser.
+Generate a self-contained HTML diagnostic report from any loaded log bundle — includes Case Summary, all findings with severity, device info, enrollment state, network interfaces, EPDLP/SD-WAN/DEM sections, and the log file inventory.
 
 ---
 
-## Branches
+## Repository Structure
 
-| Branch | Status | Description |
-|---|---|---|
-| `main` | **Stable** | Recommended for field use |
-| `beta` | Development | Latest features; may contain work-in-progress |
+```
+index.html          ← current version (download this)
+releases/           ← archived releases (netskope_log_analyzer_vX.Y.Z.html)
+```
 
-Stable releases are tagged as `netskope_log_analyzer_vX.Y.Z.html` files in each branch. To roll back to a prior version, open the corresponding versioned file directly.
+`index.html` on `main` is always the latest release. Prior versions in `releases/` are provided for rollback — download the specific file and open it directly in your browser.
 
 ---
 
@@ -77,7 +77,13 @@ Stable releases are tagged as `netskope_log_analyzer_vX.Y.Z.html` files in each 
 - A modern browser (Chrome 90+, Edge 90+, Firefox 88+, Safari 15+)
 - A Netskope Client log bundle (ZIP exported from the client or collected via support tools)
 
-No internet connection is required after downloading the tool. All analysis runs locally in your browser — no log data is ever uploaded or transmitted.
+No internet connection is required after downloading the tool. All analysis runs locally — no log data is ever uploaded or transmitted.
+
+---
+
+## License
+
+Apache 2.0 — see [LICENSE](LICENSE).
 
 ---
 
